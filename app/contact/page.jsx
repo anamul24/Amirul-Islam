@@ -1,29 +1,12 @@
 "use client";
 
-import { useState } from "react";
+
 import { motion } from "motion/react";
 import { toast } from "sonner";
-import { Mail, Linkedin, Facebook, Twitter, Download, Loader2, Send } from "lucide-react";
+import { Mail, Linkedin, Facebook, Twitter, Send } from "lucide-react";
 
 export function ContactSection() {
-  const [isDownloading, setIsDownloading] = useState(false);
 
-  const handleDownloadCV = () => {
-    setIsDownloading(true);
-    setTimeout(() => {
-      const blob = new Blob(["Simulated CV content for Amirul Islam"], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.style.display = "none";
-      a.href = url;
-      a.download = "Amirul_Islam_CV.pdf";
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-      setIsDownloading(false);
-    }, 1200);
-  };
 
   return (
     <section id="contact" className="py-24 bg-[#13161c] border-t border-slate-800">
@@ -53,16 +36,7 @@ export function ContactSection() {
                 </div>
               </a>
             ))}
-            <div className="pt-8">
-              <button
-                onClick={handleDownloadCV}
-                disabled={isDownloading}
-                className="px-6 py-3 w-fit font-medium border border-[#A48252] text-[#A48252] hover:bg-[#A48252] hover:text-white transition-colors flex items-center justify-center gap-3 disabled:opacity-75"
-              >
-                {isDownloading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
-                {isDownloading ? "Downloading..." : "Download Resume (PDF)"}
-              </button>
-            </div>
+
           </div>
         </motion.div>
         <motion.div

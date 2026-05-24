@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Download, Loader2 } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { key: "home", label: "Home", href: "/", anchor: "#home" },
@@ -20,7 +20,7 @@ export default function Navbar() {
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
+
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -48,23 +48,7 @@ export default function Navbar() {
     return false;
   };
 
-  const handleDownloadCV = () => {
-    setIsDownloading(true);
-    setTimeout(() => {
-      const blob = new Blob(["Simulated CV content for Amirul Islam"], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.style.display = "none";
-      a.href = url;
-      a.download = "Amirul_Islam_CV.pdf";
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-      setIsDownloading(false);
-      setMobileMenuOpen(false);
-    }, 1200);
-  };
+
 
   return (
     <>
@@ -147,21 +131,7 @@ export default function Navbar() {
                   </motion.div>
                 ))}
               </div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + NAV_LINKS.length * 0.1 }}
-                className="flex flex-col gap-4 mt-8 pt-8 border-t border-slate-800 w-full"
-              >
-                <button
-                  onClick={handleDownloadCV}
-                  disabled={isDownloading}
-                  className="flex items-center justify-center gap-2 px-6 py-4 w-full bg-[#A48252] hover:bg-[#8B693E] text-white font-medium transition-colors disabled:opacity-75"
-                >
-                  {isDownloading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
-                  {isDownloading ? "Downloading..." : "Download Resume (PDF)"}
-                </button>
-              </motion.div>
+
             </nav>
           </motion.div>
         )}
